@@ -1,0 +1,18 @@
+# Downloaded libraries (run setup.sh to restore)
+lib/
+
+# Environment / secrets
+.env
+*.key
+*.pem
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+*.swp
+*.swo
+*~
+.vscode/
+.idea/

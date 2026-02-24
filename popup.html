@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+
+    <header class="header">
+      <div class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <rect x="3" y="2" width="14" height="20" rx="2" stroke="url(#grad)" stroke-width="2"/>
+          <path d="M7 7h6M7 11h6M7 15h4" stroke="url(#grad)" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="18" cy="18" r="5" fill="#0f0f1a" stroke="url(#grad)" stroke-width="2"/>
+          <path d="M17 16.5v3l1.5-1.5" stroke="url(#grad)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="grad" x1="0" y1="0" x2="24" y2="24">
+              <stop stop-color="#6c63ff"/>
+              <stop offset="1" stop-color="#00d4ff"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <h1>PDF Q&A</h1>
+      </div>
+      <div class="header-right">
+        <div class="provider-switcher" id="provider-switcher">
+          <span class="provider-badge" id="provider-badge" title="Click to switch provider">OpenRouter</span>
+          <div class="provider-menu hidden" id="provider-menu">
+            <button class="provider-option" data-provider="openrouter">OpenRouter</button>
+            <button class="provider-option" data-provider="groq">Groq</button>
+            <button class="provider-option" data-provider="google">Google AI</button>
+            <button class="provider-option" data-provider="ollama">Ollama</button>
+            <button class="provider-option" data-provider="openai">OpenAI</button>
+          </div>
+        </div>
+        <button id="settings-btn" class="icon-btn" title="Settings">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+        </svg>
+      </button>
+      </div>
+    </header>
+
+    <div class="pdf-status" id="pdf-status">
+      <div class="status-dot" id="status-dot"></div>
+      <span class="status-text" id="status-text">Detecting PDF...</span>
+    </div>
+
+    <div class="url-bar">
+      <input type="text" id="url-input" class="url-input" placeholder="Paste a PDF URL or open a PDF tab...">
+      <button id="load-btn" class="btn-primary btn-sm">Load</button>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        Search
+      </button>
+      <button class="tab" data-tab="ask">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        Ask
+      </button>
+      <button class="tab" data-tab="history">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        History
+      </button>
+    </div>
+
+    <div class="panel active" id="search-panel">
+      <div class="search-bar">
+        <input type="text" id="search-input" class="search-input" placeholder="Search text in PDF..." disabled>
+        <span class="match-count" id="match-count"></span>
+      </div>
+      <div class="results-container" id="search-results">
+        <div class="empty-state">
+          <p>Load a PDF to start searching</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="ask-panel">
+      <div class="chat-messages" id="chat-messages">
+        <div class="welcome-msg">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#6c63ff" stroke-width="1.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          <p>Ask anything about this PDF.<br><span class="muted">If the answer isn't found, I'll search the web.</span></p>
+        </div>
+      </div>
+      <div class="chat-input-area">
+        <textarea id="chat-input" class="chat-input" placeholder="Ask a question..." rows="2" disabled></textarea>
+        <button id="send-btn" class="btn-send" disabled>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="panel" id="history-panel">
+      <div class="history-toolbar">
+        <input type="text" id="history-filter" class="history-filter" placeholder="Filter chats...">
+        <button id="new-chat-btn" class="btn-new-chat" title="New chat">+</button>
+      </div>
+      <div class="history-list" id="history-list">
+        <div class="empty-state">
+          <p>No chats yet</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="resize-handle" id="resize-handle" title="Drag to resize"></div>
+  </div>
+
+  <script src="lib/pdf.min.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

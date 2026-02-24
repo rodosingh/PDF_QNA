@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF Q&A — Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>PDF Q&A Settings</h1>
+      <p class="subtitle">Configure your AI provider for question answering</p>
+    </header>
+
+    <form id="settings-form">
+      <div class="field">
+        <label for="provider">AI Provider</label>
+        <select id="provider">
+          <option value="openrouter">OpenRouter (free, recommended)</option>
+          <option value="groq">Groq (free tier)</option>
+          <option value="google">Google AI Studio (free tier)</option>
+          <option value="ollama">Ollama (local, free)</option>
+          <option value="openai">OpenAI (paid)</option>
+          <option value="custom">Custom Endpoint</option>
+        </select>
+      </div>
+
+      <div class="field" id="api-key-group">
+        <label for="api-key">API Key</label>
+        <div class="input-with-toggle">
+          <input type="password" id="api-key" placeholder="sk-... or gsk_...">
+          <button type="button" id="toggle-key" class="btn-toggle">Show</button>
+        </div>
+        <p class="hint" id="key-hint">Required for OpenAI and Groq. Leave blank for Ollama.</p>
+      </div>
+
+      <div class="field" id="endpoint-field">
+        <label for="endpoint">API Endpoint</label>
+        <input type="url" id="endpoint" placeholder="https://api.openai.com/v1/chat/completions">
+        <p class="hint">Only needed for custom providers. Preset providers auto-fill this.</p>
+      </div>
+
+      <div class="field">
+        <label for="model">Model</label>
+        <input type="text" id="model" placeholder="gpt-3.5-turbo">
+        <p class="hint" id="model-hint">Default model for the selected provider.</p>
+      </div>
+
+      <div class="field">
+        <label class="checkbox-label">
+          <input type="checkbox" id="auto-fallback" checked>
+          <span>Auto-fallback to Ollama when cloud provider fails</span>
+        </label>
+        <p class="hint">If enabled and Ollama is running locally, questions automatically retry with Ollama when the cloud API is unreachable.</p>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn-save">Save Settings</button>
+        <button type="button" id="test-btn" class="btn-test">Test Connection</button>
+        <span id="save-status" class="save-status"></span>
+      </div>
+
+      <div id="test-result" class="test-result hidden"></div>
+    </form>
+
+    <section class="info-box free-box">
+      <h3>Free Options (No Cost)</h3>
+      <ul>
+        <li><strong>OpenRouter</strong> — Best reasoning &amp; speed (gpt-oss-120b). Get a key at <a href="https://openrouter.ai/keys" target="_blank">openrouter.ai</a></li>
+        <li><strong>Groq</strong> — Fastest inference. Get a key at <a href="https://console.groq.com/keys" target="_blank">console.groq.com</a></li>
+        <li><strong>Google AI Studio</strong> — Free Gemini access. Get a key at <a href="https://aistudio.google.com/app/apikey" target="_blank">aistudio.google.com</a></li>
+        <li><strong>Ollama</strong> — 100% local &amp; private, no key needed. Install from <a href="https://ollama.com" target="_blank">ollama.com</a></li>
+      </ul>
+    </section>
+
+    <section class="info-box">
+      <h3>Paid Options</h3>
+      <ul>
+        <li><strong>OpenAI</strong> — Get an API key at <a href="https://platform.openai.com/api-keys" target="_blank">platform.openai.com</a></li>
+        <li><strong>Custom</strong> — Any OpenAI-compatible endpoint (Together AI, Fireworks, etc.)</li>
+      </ul>
+    </section>
+
+    <section class="info-box">
+      <h3>API Key Quick Reference</h3>
+      <table class="ref-table">
+        <thead>
+          <tr>
+            <th>Provider</th>
+            <th>Key Format</th>
+            <th>Get Key</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>OpenRouter</strong></td>
+            <td><code>sk-or-...</code></td>
+            <td><a href="https://openrouter.ai/keys" target="_blank">openrouter.ai/keys</a></td>
+          </tr>
+          <tr>
+            <td>Groq</td>
+            <td><code>gsk_...</code></td>
+            <td><a href="https://console.groq.com/keys" target="_blank">console.groq.com/keys</a></td>
+          </tr>
+          <tr>
+            <td>Google AI</td>
+            <td><code>AIza...</code></td>
+            <td><a href="https://aistudio.google.com/app/apikey" target="_blank">aistudio.google.com</a></td>
+          </tr>
+          <tr>
+            <td>Ollama</td>
+            <td><em>none</em></td>
+            <td><a href="https://ollama.com" target="_blank">ollama.com</a></td>
+          </tr>
+          <tr>
+            <td>OpenAI</td>
+            <td><code>sk-...</code></td>
+            <td><a href="https://platform.openai.com/api-keys" target="_blank">platform.openai.com</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
